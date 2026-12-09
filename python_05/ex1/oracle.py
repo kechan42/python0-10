@@ -31,6 +31,5 @@ try:
         else:
             print("[OK] .env file properly ignored by git")
         f.close()
-
 except:
     print("File Error")

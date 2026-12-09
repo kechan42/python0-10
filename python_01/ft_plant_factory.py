@@ -1,5 +1,5 @@
 class Plant:
-    def __init__(self, name: str, height: float, growth_rate: float, days: int) -> None:
+    def __init__(self, name: str, height: float, days: int, growth_rate: float) -> None:
         self.name: str = name
         self.height: float = height
         self.days: int = days
@@ -26,23 +26,24 @@ class Plant:
         print(f"Growth this week: {round(total_growth, 3)}cm")
 
 
-print("=== Plant Factory Output ===")
-p1 = Plant("Rose", 25, 0.8, 30)
-print("Created: ", end='')
-p1.show()
+if __name__ == "__main__":
+    print("=== Plant Factory Output ===")
+    p1 = Plant("Rose", 25, 30, 0.8)
+    print("Created: ", end='')
+    p1.show()
 
-p2 = Plant("Oak", 200, 0.1, 365)
-print("Created: ", end='')
-p2.show()
+    p2 = Plant("Oak", 200, 365, 0.1)
+    print("Created: ", end='')
+    p2.show()
 
-p3 = Plant("Cactus", 5, 0.01, 90)
-print("Created: ", end='')
-p3.show()
+    p3 = Plant("Cactus", 5, 90, 0.01)
+    print("Created: ", end='')
+    p3.show()
 
-p4 = Plant("Sunflower", 80, 0.2, 45)
-print("Created: ", end='')
-p4.show()
+    p4 = Plant("Sunflower", 80, 45, 0.02)
+    print("Created: ", end='')
+    p4.show()
 
-p5 = Plant("Fern", 15, 0.1, 120)
-print("Created: ", end='')
-p5.show()
+    p5 = Plant("Fern", 15, 120, 0.1)
+    print("Created: ", end='')
+    p5.show()
