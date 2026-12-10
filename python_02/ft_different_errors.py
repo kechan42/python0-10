@@ -45,6 +45,7 @@ def garden_operations(operation_number) -> None:
         break
 
 
+print('=== Garden Error Types Demo ===')
 garden_operations(0)
 garden_operations(1)
 garden_operations(2)

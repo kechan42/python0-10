@@ -14,44 +14,44 @@ def water_monitor(water_level: int):
     if (water_level >= 200):
         print("Water is sufficient!")
     else:
-        raise WaterError
+        raise WaterError("Not enough water in the tank!")
 
 
 def sunlight_monitor(sun_level: int):
-    if (sun_level >= 10):
-        raise PlantError
-    else:
+    if (sun_level <= 10 and sun_level > 0):
         print("Sun is optimal!")
+    else:
+        raise PlantError("The tomato plant is wilting!")
 
 
 def error_test(error) -> None:
     if (error is PlantError):
+        print("Testing PlantError...")
         try:
-            print("Testing PlantError...")
             sunlight_monitor(20)
             print("")
-        except PlantError:
-            print("Caught PlantError: The tomato plant is wilting!\n")
+        except PlantError as e:
+            print(f"Caught PlantError: {e}\n")
     elif (error is WaterError):
+        print("Testing WaterError...")
         try:
-            print("Testing WaterError...")
             water_monitor(100)
             print("")
-        except WaterError:
-            print("Caught PlantError: Not enough water in the tank!\n")
+        except WaterError as e:
+            print(f"Caught PlantError: {e}\n")
     else:
-        while True:
-            try:
-                print("Testing catching all garden errors...")
-                sunlight_monitor(999)
-                water_monitor(0)
-                print("")
-                break
-            except GardenError:
-                print("Caught GardenError\n")
-                pass
-            print("ending")
-            return
+        print("Testing catching all garden errors...")
+        try:
+            sunlight_monitor(-255)
+        except GardenError as e:
+            print(f"Caught GardenError: {e}")
+            pass
+        try:
+            water_monitor(-255)
+        except GardenError as e:
+            print(f"Caught GardenError: {e}\n")
+            pass
+        return
 
 
 print("=== Custom Garden Errors Demo ===\n")

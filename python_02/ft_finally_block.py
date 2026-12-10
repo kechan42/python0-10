@@ -21,6 +21,7 @@ def test_watering_system():
     print("=== Garden Watering System ===\n")
     print("Testing valid plants...")
     try:
+        print("Opening watering system")
         plant_name = "Tomato"
         water_plant("Tomato")
         plant_name = "Lettuce"
@@ -28,11 +29,12 @@ def test_watering_system():
         plant_name = "Carrots"
         water_plant("Carrots")
     except Exception:
-        print("Caught PlantError: Invalid plant ")
+        print("Caught PlantError: Invalid plant ", end='')
         print(f"name to water: '{plant_name}'")
         print(".. ending tests and returning to main")
     finally:
         print("Closing watering system\n")
+
     print("Testing invalid plants...")
     try:
         plant_name = "Tomato"
@@ -42,12 +44,12 @@ def test_watering_system():
         plant_name = "Carrots"
         water_plant("Carrots")
     except Exception:
-        print("Caught PlantError: Invalid plant")
+        print("Caught PlantError: Invalid plant ", end='')
         print(f"name to water: '{plant_name}'")
         print(".. ending tests and returning to main")
     finally:
         print("Closing watering system\n")
-    print("Cleanup always happens, even with errors!")
+        print("Cleanup always happens, even with errors!")
 
 
 test_watering_system()
