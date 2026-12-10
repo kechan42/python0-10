@@ -1,5 +1,6 @@
 class Plant:
-    def __init__(self, name: str, height: float, days: int, growth_rate: float) -> None:
+    def __init__(self, name: str, height: float,
+                 days: int, growth_rate: float) -> None:
         self._name: str = name
         self._height: float = height
         self._days: int = days
@@ -30,14 +31,18 @@ class Plant:
     def get_name(self) -> str:
         return self._name
 
-    def show(self) -> None:
-        print(f"{self.get_name()}: {round(self.get_height(), 3)}cm, {self.get_age()} days old")
+    def get_growth_rate(self) -> float:
+        return self._growth_rate
 
     def age(self) -> None:
         self.set_age(self.get_age() + 1)
 
     def grow(self) -> None:
-        self.set_height(self.get_height() + self.growth_rate)
+        self.set_height(self.get_height() + self.get_growth_rate())
+
+    def show(self) -> None:
+        print(f"{self.get_name()}:")
+        print(f" {round(self.get_height(), 3)}cm, {self.get_age()} days old")
 
     def cycle(self, duration) -> None:
         i: int = 1
@@ -47,8 +52,9 @@ class Plant:
             self.grow()
             self.show()
             i += 1
-        total_growth: float = self.growth_rate * duration
+        total_growth: float = self.get_growth_rate() * duration
         print(f"Growth this week: {round(total_growth, 3)}cm")
+
 
 if __name__ == "__main__":
     print("=== Garden Security System")
