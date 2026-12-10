@@ -35,11 +35,14 @@ class Plant:
         return self._growth_rate
 
     def show(self) -> None:
-        print(f"{self.get_name()}: {self.get_height():.1f}cm,")
+        print(f"{self.get_name()}: {self.get_height():.1f}cm,", end='')
         print(f" {self.get_age()} days old")
 
-    def age(self) -> None:
-        self.set_age(self.get_age() + 1)
+    def age(self, x: int = 0) -> None:
+        if x == 0:
+            self.set_age(self.get_age() + 1)
+        else:
+            self.set_age(self.get_age() + x)
 
     def grow(self) -> None:
         self.set_height(self.get_height() + self.get_growth_rate())
@@ -129,7 +132,7 @@ class Flower(Plant):
         if (self.get_bloomed() is True):
             print(f" {self._name} is blooming beautifully!")
         else:
-            print(" Rose has not bloomed yet")
+            print(f" {self._name} has not bloomed yet")
 
 
 class Seed(Flower):
@@ -137,18 +140,22 @@ class Seed(Flower):
                  growth_rate: float, days: int, color: str, bloomed) -> None:
         super().__init__(name, height,
                          days, growth_rate, color, bloomed)
-        self.seeds = 0
+        self._seeds = 0
 
-    def bloom(self):
+    def get_seeds(self) -> int:
+        return self._seeds
+
+    def set_seeds(self, n: int) -> None:
+        self._seeds = n
+
+    def bloom(self) -> None:
         super().bloom()
         if (self._bloomed is True):
-            self.seeds = 42
-        else:
-            return (0)
+            self.set_seeds(42)
 
-    def show(self):
+    def show(self) -> None:
         super().show()
-        print(f" Seeds: {self.seeds}")
+        print(f" Seeds: {self.get_seeds()}")
 
 
 class Tree(Plant):
@@ -236,12 +243,12 @@ def show_stats(stats):
 if __name__ == "__main__":
     print("=== Garden Statistics ===")
     print("=== Check year-old ===")
-    print(f"is 60 days older than a year-> {Plant.year_old(60)}")
-    print(f"is 500 days older than a year-> {Plant.year_old(500)}")
+    print(f"is 60 days older than a year -> {Plant.year_old(60)}")
+    print(f"is 500 days older than a year -> {Plant.year_old(500)}")
 
     print("\n=== Flower")
     p1 = Flower("Rose", 15, 10, 8, "red", False)
-    p1_s = p1.Stats("Rose")
+    p1_s = p1.Stats(p1.get_name())
     p1.show()
     p1_s.increment_show_c()
     show_stats(p1_s)
@@ -255,7 +262,7 @@ if __name__ == "__main__":
 
     print("\n=== Tree")
     p2 = Tree("Oak", 200.0, 365, 0.01, 5.0)
-    p2_s = p2.Stats("Oak")
+    p2_s = p2.Stats(p2.get_name())
     p2.show()
     p2_s.increment_show_c()
     show_stats(p2_s)
@@ -265,14 +272,14 @@ if __name__ == "__main__":
 
     print("\n=== Seed")
     p3 = Seed("Sunflower", 80, 45, 30, "yellow", False)
-    p3_s = p3.Stats("Sunflower")
+    p3_s = p3.Stats(p3.get_name())
     p3.show()
     p3_s.increment_show_c()
     print(f"[make {p3.get_name()} grow, age and bloom]")
     p3.bloom()
     p3.grow()
     p3_s.increment_grow_c()
-    p3.age()
+    p3.age(25)
     p3_s.increment_age_c()
     p3.show()
     p3_s.increment_show_c()
@@ -281,6 +288,6 @@ if __name__ == "__main__":
     print("\n=== Anonymous")
     p4 = Plant.anon_plant()
     p4.show()
-    p4_s = p4.Stats("Unknown plant")
-    p3_s.increment_show_c()
+    p4_s = p4.Stats(p4.get_name())
+    p4_s.increment_show_c()
     show_stats(p4_s)

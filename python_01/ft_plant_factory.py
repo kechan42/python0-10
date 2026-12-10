@@ -7,7 +7,7 @@ class Plant:
         self.growth_rate: float = growth_rate
 
     def show(self) -> None:
-        print(f"{self.name}: {round(self.height, 3)}cm, {self.days} days old")
+        print(f"{self.name}: {self.height:.1f}cm, {self.days} days old")
 
     def age(self) -> None:
         self.days += 1

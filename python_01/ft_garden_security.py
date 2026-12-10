@@ -42,7 +42,7 @@ class Plant:
 
     def show(self) -> None:
         print(f"{self.get_name()}:")
-        print(f" {round(self.get_height(), 3)}cm, {self.get_age()} days old")
+        print(f" {self.get_height():.1f}cm, {self.get_age()} days old")
 
     def cycle(self, duration) -> None:
         i: int = 1

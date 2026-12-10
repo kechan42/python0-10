@@ -35,7 +35,7 @@ class Plant:
         return self._growth_rate
 
     def show(self) -> None:
-        print(f"{self.get_name()}: {round(self.get_height(), 3)}cm,")
+        print(f"{self.get_name()}: {round(self.get_height(), 3)}cm,", end='')
         print(f" {self.get_age()} days old")
 
     def age(self) -> None:

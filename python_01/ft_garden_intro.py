@@ -4,6 +4,6 @@ if __name__ == "__main__":
     height: int = 25
     age: int = 30
     print(f"Plant: {name}")
-    print(f"Plant: {height}cm")
-    print(f"Plant: {age} days")
+    print(f"Height: {height}cm")
+    print(f"Age: {age} days")
     print("\n=== End of Program ===")
