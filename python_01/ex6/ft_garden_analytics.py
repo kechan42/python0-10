@@ -98,7 +98,7 @@ class Plant:
         def display_counts(self) -> None:
             print(f"[Statistics for {self.name}]")
             print(f"Stats: {self.get_grow_c()} grow, ", end='')
-            print(f"{self.get_age_c()} count, {self.get_show_c()} show")
+            print(f"{self.get_age_c()} age, {self.get_show_c()} show")
 
 
 class Flower(Plant):
@@ -137,7 +137,7 @@ class Flower(Plant):
 
 class Seed(Flower):
     def __init__(self, name: str, height: float,
-                 growth_rate: float, days: int, color: str, bloomed) -> None:
+                 days: int, growth_rate: float, color: str, bloomed) -> None:
         super().__init__(name, height,
                          days, growth_rate, color, bloomed)
         self._seeds = 0
@@ -198,7 +198,7 @@ class Tree(Plant):
         def display_counts(self) -> None:
             print(f"[Statistics for {self.name}]")
             print(f"Stats: {self.get_grow_c()} grow, ", end='')
-            print(f"{self.get_age_c()} count, {self.get_show_c()} show,")
+            print(f"{self.get_age_c()} age, {self.get_show_c()} show,")
             print(f" {self.get_shade_c()} shade")
 
 
@@ -279,7 +279,7 @@ if __name__ == "__main__":
     p3.bloom()
     p3.grow()
     p3_s.increment_grow_c()
-    p3.age(25)
+    p3.age(20)
     p3_s.increment_age_c()
     p3.show()
     p3_s.increment_show_c()
