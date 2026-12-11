@@ -15,7 +15,7 @@ class Plant:
     def grow(self) -> None:
         self.height += self.growth_rate
 
-    def cycle(self, duration) -> None:
+    def cycle(self, duration: int) -> None:
         i: int = 1
         while (i <= duration):
             print(f'=== Day {i} ===')

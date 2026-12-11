@@ -7,7 +7,7 @@ class Plant:
         self.growth_rate: float = growth_rate
 
     def show(self) -> None:
-        print(f"{self.name}: {round(self.height, 3)}cm, {self.days} days old")
+        print(f"{self.name}: {self.height:.1f}cm, {self.days} days old")
 
     def age(self) -> None:
         self.days += 1
@@ -15,20 +15,21 @@ class Plant:
     def grow(self) -> None:
         self.height += self.growth_rate
 
-    def cycle(self, duration) -> None:
+    def cycle(self, duration: int) -> None:
         i: int = 1
+        start_height: float = self.height
         while (i <= duration):
             print(f'=== Day {i} ===')
             self.age()
             self.grow()
             self.show()
             i += 1
-        total_growth: float = self.growth_rate * duration
+        total_growth: float = self.height - start_height
         print(f"Growth this week: {round(total_growth, 3)}cm")
 
 
 if __name__ == "__main__":
-    print("=== Plant Factory Output ===")
+    print("=== Garden Plant Growth ===")
     p1 = Plant("Rose", 25, 30, 0.8)
     p1.show()
     p1.cycle(7)
