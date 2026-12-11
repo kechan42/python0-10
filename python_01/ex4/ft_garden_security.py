@@ -41,7 +41,7 @@ class Plant:
         self.set_height(self.get_height() + self.get_growth_rate())
 
     def show(self) -> None:
-        print(f"{self.get_name()}:")
+        print(f"{self.get_name()}:", end='')
         print(f" {self.get_height():.1f}cm, {self.get_age()} days old")
 
     def cycle(self, duration) -> None:
