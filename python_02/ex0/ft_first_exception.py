@@ -8,11 +8,11 @@ def test_temperature() -> None:
         temp = "25"
         print("Input data is '25'")
         input_temperature(temp)
-        print(f"Temperature is now {temp}C\n")
+        print(f"Temperature is now {temp}°C\n")
         temp = "abc"
         print("Input data is 'abc'")
         input_temperature(temp)
-        print(f"Temperature is now {temp}C")
+        print(f"Temperature is now {temp}°C")
     except Exception as e:
         print(f"Caught input_temperature error: {e}")
     print("\nAll tests completed - program didn't crash!")

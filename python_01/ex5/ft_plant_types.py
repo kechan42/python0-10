@@ -6,25 +6,23 @@ class Plant:
         self._days: int = days
         self._growth_rate: float = growth_rate
 
-    def set_height(self, new_height: float, msg: bool = True) -> None:
+    def set_height(self, new_height: float, msg: bool = False) -> None:
         if (new_height >= 0):
             self._height = new_height
         else:
             print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
-        if (msg is True):
-            if (new_height >= 0):
-                print(f"Height updated: {self._height}cm")
+        if (msg is True and new_height >= 0):
+            print(f"Height updated: {self._height}cm")
 
-    def set_age(self, new_age: int, msg: bool = True) -> None:
+    def set_age(self, new_age: int, msg: bool = False) -> None:
         if (new_age >= 0):
             self._days = new_age
         else:
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
-        if (msg is True):
-            if (new_height >= 0):
-                print(f"Age updated: {self._days} days")
+        if (msg is True and new_age >= 0):
+            print(f"Age updated: {self._days} days")
 
     def get_height(self) -> float:
         return self._height
@@ -42,25 +40,22 @@ class Plant:
         print(f"{self.get_name()}: {self.get_height():.1f}cm,", end='')
         print(f" {self.get_age()} days old")
 
-    def age(self, x: int = -1) -> None:
-        if x == -1:
-            self.set_age(self.get_age() + 1)
-        else:
+    def age(self, x: int = 1) -> None:
+        if (x >= 0):
             self.set_age(self.get_age() + x)
 
-    def grow(self, x: float = -1) -> None:
-        if x == -1:
-            self.set_height(self.get_height() + self.get_growth_rate())
-        else:
-            if (x >= 0):
-                self.set_height(self.get_height() + x)
+    def grow(self, x: float | None = None) -> None:
+        if x is None:
+            x = self.get_growth_rate()
+        if (x >= 0):
+            self.set_height(self.get_height() + x)
 
     def cycle(self, duration: int) -> None:
         i: int = 1
         while (i <= duration):
             print(f'=== Day {i} ===')
-            self.age(-1, False)
-            self.grow(-1, False)
+            self.age()
+            self.grow()
             self.show()
             i += 1
         total_growth: float = self.get_growth_rate() * duration
@@ -143,6 +138,10 @@ class Vegetable(Plant):
     def set_n_value(self, new_n: int) -> None:
         self._nutritional_value = new_n
 
+    def age(self, x: int = 1) -> None:
+        super().age(x)
+        self.set_n_value(self.get_n_value() + x)
+
     def show(self) -> None:
         super().show()
         print(f" Harvest season: {self.get_season()}")
@@ -150,9 +149,8 @@ class Vegetable(Plant):
 
     def cycle(self, duration: int) -> None:
         print(f"[make {self.get_name()} grow and age for {duration} days]")
-        self.grow(self.get_growth_rate() * duration, False)
-        self.age(duration, False)
-        self.set_n_value(self.get_n_value() + duration)
+        self.grow(duration * self.get_growth_rate())
+        self.age(duration)
         self.show()
 
 

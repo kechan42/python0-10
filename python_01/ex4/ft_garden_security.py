@@ -4,9 +4,22 @@ class Plant:
         self._name: str = name
         if (height >= 0):
             self._height: float = height
+        else:
+            print(f"{self._name}: Error, height can't be negative")
+            print("Setting to default value.")
+            self._height = 0
         if (days >= 0):
             self._days: int = days
-        self._growth_rate: float = growth_rate
+        else:
+            print(f"{self._name}: Error, days can't be negative")
+            print("Setting to default value.")
+            self._days = 0
+        if (growth_rate >= 0):
+            self._growth_rate: float = growth_rate
+        else:
+            print(f"{self._name}: Error, growth rate can't be negative")
+            print("Setting to default value.")
+            self._growth_rate = 0
 
     def set_height(self, new_height: float, msg: bool = True) -> None:
         if (new_height >= 0):
@@ -14,9 +27,8 @@ class Plant:
         else:
             print(f"{self._name}: Error, height can't be negative")
             print("Height update rejected")
-        if (msg):
-            if (new_height >= 0):
-                print(f"Height updated: {self._height}cm")
+        if (msg and new_height >= 0):
+            print(f"Height updated: {self._height}cm")
 
     def set_age(self, new_age: int, msg: bool = True) -> None:
         if (new_age >= 0):
@@ -24,9 +36,8 @@ class Plant:
         else:
             print(f"{self._name}: Error, age can't be negative")
             print("Age update rejected")
-        if (msg):
-            if (new_age >= 0):
-                print(f"Age updated: {self._days} days")
+        if (msg and new_age >= 0):
+            print(f"Age updated: {self._days} days")
 
     def get_height(self) -> float:
         return self._height

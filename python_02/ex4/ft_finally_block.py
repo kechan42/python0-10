@@ -1,51 +1,48 @@
 class GardenError(Exception):
-    pass
+    def __init__(self, message: str = "Unknown Garden error") -> None:
+        super().__init__(message)
 
 
 class PlantError(GardenError):
-    pass
+    def __init__(self, message: str = "Unknown Plant error") -> None:
+        super().__init__(message)
 
 
 class WaterError(GardenError):
-    pass
+    def __init__(self, message: str = "Unknown Water error") -> None:
+        super().__init__(message)
 
 
-def water_plant(plant_name: str):
+
+def water_plant(plant_name: str) -> None:
     if (plant_name == plant_name.capitalize()):
         print(f"Watering {plant_name.capitalize()}: [OK]")
     else:
-        raise PlantError
+        raise PlantError(f"Invalid plant name to water: '{plant_name}'")
 
 
-def test_watering_system():
+def test_watering_system() -> None:
     print("=== Garden Watering System ===\n")
     print("Testing valid plants...")
     try:
         print("Opening watering system")
-        plant_name = "Tomato"
         water_plant("Tomato")
-        plant_name = "Lettuce"
         water_plant("Lettuce")
-        plant_name = "Carrots"
         water_plant("Carrots")
-    except Exception:
-        print("Caught PlantError: Invalid plant ", end='')
-        print(f"name to water: '{plant_name}'")
+    except PlantError as e:
+        print(f"Caught PlantError: {e}")
         print(".. ending tests and returning to main")
     finally:
         print("Closing watering system\n")
 
     print("Testing invalid plants...")
     try:
-        plant_name = "Tomato"
+        print("Opening watering system")
         water_plant("Tomato")
-        plant_name = "lettuce"
         water_plant("lettuce")
-        plant_name = "Carrots"
         water_plant("Carrots")
-    except Exception:
-        print("Caught PlantError: Invalid plant ", end='')
-        print(f"name to water: '{plant_name}'")
+    except PlantError as e:
+        print(f"Caught PlantError: {e}")
         print(".. ending tests and returning to main")
     finally:
         print("Closing watering system\n")

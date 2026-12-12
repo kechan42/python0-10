@@ -1,53 +1,28 @@
-def garden_operations(operation_number) -> None:
-    def test_error_types(error):
-        if (error is ValueError):
-            print("Caught ValueError: ", end='')
-        elif (error is ZeroDivisionError):
-            print("Caught ZeroDivisionError: ", end='')
-        elif (error is FileNotFoundError):
-            print("Caught FileNotFoundError: ", end='')
-        elif (error is TypeError):
-            print("Caught TypeError: ", end='')
-        else:
-            return
+def garden_operations(operation_number: int) -> None:
+    if (operation_number == 0):
+        int('abc')
+    elif (operation_number == 1):
+        42/0
+    elif (operation_number == 2):
+        open("speak friend and enter")
+    elif (operation_number == 3):
+        "add me" + 12345678
 
-    while True:
+def test_error_types() -> None:
+    print('=== Garden Error Types Demo ===')
+    for i in range(5):
+        print(f"Testing operation {i}...")
         try:
-            if (operation_number == 0):
-                print(f"Testing operation {operation_number}...")
-                _ = int('abc')
-            elif (operation_number == 1):
-                print(f"Testing operation {operation_number}...")
-                _ = 42/0
-            elif (operation_number == 2):
-                print(f"Testing operation {operation_number}...")
-                _ = open("speak friend and enter")
-            elif (operation_number == 3):
-                print(f"Testing operation {operation_number}...")
-                _ = "add me" + 12345678
-            else:
-                print(f"Testing operation {operation_number}...")
-            print("Operation completed successfully\n")
-            print("All error types tested successfully!")
-            return
-        except (ValueError) as e:
-            test_error_types(ValueError)
-            print(e)
-        except (ZeroDivisionError) as e:
-            test_error_types(ZeroDivisionError)
-            print(e)
-        except (FileNotFoundError) as e:
-            test_error_types(FileNotFoundError)
-            print(e)
-        except (TypeError) as e:
-            test_error_types(TypeError)
-            print(e)
-        break
+            garden_operations(i)
+            print("Operation completed successfully")
+        except ValueError as e:
+            print(f"Caught ValueError: {e}")
+        except ZeroDivisionError as e:
+            print(f"Caught ZeroDivisionError: {e}")
+        except FileNotFoundError as e:
+            print(f"Caught FileNotFoundError: {e}")
+        except TypeError as e:
+            print(f"Caught TypeError: {e}")
+    print("\nAll error types tested successfully!")
 
-
-print('=== Garden Error Types Demo ===')
-garden_operations(0)
-garden_operations(1)
-garden_operations(2)
-garden_operations(3)
-garden_operations(4)
+test_error_types()
