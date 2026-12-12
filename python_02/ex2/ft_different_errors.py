@@ -4,9 +4,10 @@ def garden_operations(operation_number: int) -> None:
     elif (operation_number == 1):
         42/0
     elif (operation_number == 2):
-        open("speak friend and enter")
+        open("/non/existent/file")
     elif (operation_number == 3):
         "add me" + 12345678
+
 
 def test_error_types() -> None:
     print('=== Garden Error Types Demo ===')
@@ -24,5 +25,6 @@ def test_error_types() -> None:
         except TypeError as e:
             print(f"Caught TypeError: {e}")
     print("\nAll error types tested successfully!")
+
 
 test_error_types()
