@@ -2,9 +2,9 @@ import random
 
 achievements = ["Crafting Genius",
                 "Strategist",
-                "World Saviour",
+                "World Savior",
                 "Speed Runner",
-                "Survivour",
+                "Survivor",
                 "Master Explorer",
                 "Treasure Hunter",
                 "Unstoppable",
@@ -12,11 +12,12 @@ achievements = ["Crafting Genius",
                 "Collector Supreme",
                 "Untouchable",
                 "Sharp Mind",
-                "Boss Slayer"]
+                "Boss Slayer"
+                "Hidden Path Finder"]
 
 
-def gen_player_achievements() -> set:
-    rand_achs = set(random.sample(achievements, random.randint(0, 13)))
+def gen_player_achievements() -> set[str]:
+    rand_achs = set(random.sample(achievements, random.randint(0, 14)))
     return rand_achs
 
 

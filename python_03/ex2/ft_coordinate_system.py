@@ -5,7 +5,7 @@ class InputError(Exception):
     pass
 
 
-def get_player_pos() -> list[float]:
+def get_player_pos() -> tuple[float, float, float]:
     while True:
         coords = []
         i = 0
@@ -13,19 +13,10 @@ def get_player_pos() -> list[float]:
         comma_count = 0
         parse = str(input("Enter new coordinates as floats in format 'x,y,z': "))
         try:
-            while (i < len(parse)):
-                if (parse[i] == ','):
-                    if (comma_count <= 1):
-                        coords.append(float(parse[prev_comma:i]))
-                        prev_comma = i + 1
-                        comma_count += 1
-                elif (comma_count == 2):
-                    coords.append(float(parse[prev_comma:]))
-                    comma_count += 1
-                i += 1
+            parse.split(',')
             if len(coords) != 3:
                 raise InputError
-            return coords
+            return tuple(coords)
         except (Exception, InputError) as e:
             if (e != InputError and len(coords) != 0):
                 print(f"Error on parameter '{parse[prev_comma:i]}': {e}")

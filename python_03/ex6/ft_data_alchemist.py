@@ -13,7 +13,7 @@ capped_names = [element.capitalize() for element in ini_names]
 ini_capped_names = [element for element in ini_names
                     if element.capitalize() == element]
 
-print("=== Game Data Alchemist ===")
+print("=== Game Data Alchemist ===\n")
 
 print(f"Initial list of players: {ini_names}")
 print(f"New list with all names capitalized: {capped_names}")

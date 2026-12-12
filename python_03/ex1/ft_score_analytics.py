@@ -12,13 +12,11 @@ else:
             scores.append(int(sys.argv[i]))
         except ValueError:
             print(f"Invalid parameter: '{sys.argv[i]}'")
-            pass
         i += 1
     if (len(scores) < 1):
         print("No scores provided. Usage: python3", end='')
         print(" ft_score_analytics.py <score1> <score2> ...")
     else:
-        print(f"{scores}")
         print(f"Scores processed: {scores}")
         print(f"Total players: {len(scores)}")
         print(f"Total score: {sum(scores)}")

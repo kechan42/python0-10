@@ -16,7 +16,8 @@ actions = ["run",
 def gen_event() -> typing.Generator[tuple, None, None]:
     pl_act_pair = (players[random.randint(0, 3)],
                    actions[random.randint(0, 8)])
-    yield pl_act_pair
+    while True:
+        yield pl_act_pair
 
 
 pl_act_pair = (players[random.randint(0, 3)], actions[random.randint(0, 8)])
