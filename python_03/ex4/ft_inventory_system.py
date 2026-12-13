@@ -1,9 +1,6 @@
 import sys
 
 
-class InputError(Exception):
-    pass
-
 def parse_input() -> dict[str, int]:
     inv: dict[str, int] = {}
     raw_input = sys.argv[1:]
@@ -18,15 +15,16 @@ def parse_input() -> dict[str, int]:
         except ValueError as e:
             print(f"Quantity error for '{name}': {e}")
             continue
-        if quantity < 0:
+        if quantity < 1:
             print(f"Quantity error for '{name}': ", end='')
-            print("quantities must be positive")
+            print("quantities must be 1 or larger.")
             continue
         if name in inv:
-            print(f"Redundant item '{item}' - discarding: ", end='')
+            print(f"Redundant item '{name}' - discarding")
             continue
         inv[name] = quantity
     return inv
+
 
 print("=== Inventory System Analysis ===")
 inv = parse_input()
@@ -39,8 +37,8 @@ for element in inv:
 print(f"Total quantity of the {len(inv)} items: {item_total}")
 
 if len(inv) > 0:
-    largest_n = 0
-    ln_key = ""
+    largest_n: int = 0
+    ln_key: str = ""
     smallest_n = list(inv.values())[0]
     sn_key = list(inv)[0]
     for element in inv:
@@ -51,7 +49,7 @@ if len(inv) > 0:
             smallest_n = inv[element]
             sn_key = element
         print(f"Item {element} represents ", end='')
-        print(f"{((inv[element]/ item_total) * 100):.1f}%")
+        print(f"{((inv[element] / item_total) * 100):.1f}%")
 
     print(f"Item most abundant: {ln_key} with quantity {largest_n}")
     print(f"Item least abundant: {sn_key} with quantity {smallest_n}")

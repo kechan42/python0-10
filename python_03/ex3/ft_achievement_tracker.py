@@ -21,7 +21,7 @@ def gen_player_achievements() -> set[str]:
     return rand_achs
 
 
-print("=== Achievement Tracker System ===")
+print("=== Achievement Tracker System ===\n")
 p_alice = gen_player_achievements()
 p_bob = gen_player_achievements()
 p_charlie = gen_player_achievements()
@@ -34,12 +34,12 @@ print(f"Player Dylan: {p_dylan}\n")
 
 common_achs = p_alice.intersection(p_bob, p_charlie, p_dylan)
 distinct_achs = p_alice.union(p_bob, p_charlie, p_dylan)
-print(f"All distinct achievements: {distinct_achs}}\n")
+print(f"All distinct achievements: {distinct_achs}\n")
 
 print(f"Common achievements: {common_achs}\n")
 print(f"Only Alice has: {(p_alice.difference(p_bob, p_charlie, p_dylan))}")
 print(f"Only Bob has: {(p_bob.difference(p_alice, p_charlie, p_dylan))}")
-print(f"Only Charlie: has {(p_charlie.difference(p_bob, p_alice, p_dylan))}")
+print(f"Only Charlie has: {(p_charlie.difference(p_bob, p_alice, p_dylan))}")
 print(f"Only Dylan has: {(p_dylan.difference(p_bob, p_charlie, p_alice))}\n")
 
 print(f"Alice is missing: {set(achievements).difference(p_alice)}")
