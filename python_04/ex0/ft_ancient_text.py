@@ -2,29 +2,22 @@ import sys
 import typing
 
 
-class InputError(Exception):
-    pass
-
-
-class MissingFileError(Exception):
-    pass
-
-
-if (len(sys.argv) == 1):
-    print("Usage: ft_ancient_text.py <file>")
-elif (len(sys.argv) == 2):
+if (len(sys.argv) == 2):
     file_name = sys.argv[1]
+    print("=== Cyber Archives Recovery ===")
+    print(f"Accessing file '{file_name}'")
     try:
-        print(" === Cyber Archives Recovery ===")
-        print(f"Accessing file '{file_name}'")
-        f = open(file_name)
-        print("---\n")
-        for line in f:
-            print(line, end='')
-        print("\n---")
-        f.close()
+        f: typing.IO[str] = open(file_name)
+    except (OSError) as e:
+        print(f"Error opening file '{file_name}': {e}")
+    else:
+        try:
+            print("---\n")
+            for line in f:
+                print(line, end='')
+            print("\n---")
+        finally:
+            f.close()
         print(f"File '{file_name}' closed.")
-    except FileNotFoundError:
-        print("[Error 2]: failed to open file, file not found.")
-    except PermissionError:
-        print("[Error 13]: failed to open file, permission denied.")
+else:
+    print("Usage: ft_ancient_text.py <file>")
