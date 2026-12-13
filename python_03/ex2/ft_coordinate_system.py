@@ -6,7 +6,10 @@ def get_player_pos() -> tuple[float, float, float]:
         coords: list[float] = []
         parse = input("Enter new coordinates as floats in format 'x,y,z': ")
         raw_coords = parse.split(',')
-        if (len(raw_coords) != 3):
+        count = 0
+        for element in raw_coords:
+            count += 1
+        if (count != 3):
             print("Invalid syntax")
             continue
         for element in raw_coords:

@@ -24,3 +24,4 @@ else:
         print(f"High score: {max(scores)}")
         print(f"Low score: {min(scores)}")
         print(f"Score range: {max(scores) - min(scores)}")
+print()
