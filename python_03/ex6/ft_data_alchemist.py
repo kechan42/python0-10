@@ -30,4 +30,4 @@ print(f"Score average is {avg:.2f}")
 
 upper_scores = {element: cvt_names[element] for element in capped_names
                 if cvt_names[element] > avg}
-print(f"High Scores: {upper_scores}")
+print(f"High scores: {upper_scores}")
