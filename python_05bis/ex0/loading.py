@@ -7,12 +7,12 @@ def pkg_check() -> None:
     print("Checking dependencies:")
     try:
         pandas = importlib.import_module("pandas")
-    except (ImportError, ModuleNotFoundError):
+    except (ImportError):
         print("Pandas is not installed in this environment.")
         checknum = -1
     try:
         numpy = importlib.import_module("numpy")
-    except (ImportError, ModuleNotFoundError):
+    except (ImportError):
         print("Numpy is not installed in this environment.")
         checknum = -1
     if (checknum != -1):
