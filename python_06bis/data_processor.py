@@ -6,6 +6,7 @@ class DataProcessor(abc.ABC):
     def __init__(self) -> None:
         self._record: list[str] = []
         self._previous: int = 0
+        self._number: int = 0
 
     @abc.abstractmethod
     def validate(self, data: Any) -> bool:
@@ -16,9 +17,11 @@ class DataProcessor(abc.ABC):
         pass
 
     def output(self) -> tuple[int, str]:
-        msg = (self._previous, self._record[self._previous])
-        if (self._previous < len(self._record) - 1):
-            self._previous += 1
+        msg = (self._number, self._record[self._previous])
+        if len(self._record) == 0:
+            raise IndexError("Error: record is empty.")
+        if (self._previous < len(self._record)):
+            self._number += 1
             self._record.pop(0)
         return msg
 
@@ -73,7 +76,14 @@ class TextProcessor(DataProcessor):
 
 class LogProcessor(DataProcessor):
     def validate(self, data: Any) -> bool:
-        if isinstance(data, dict) and all(isinstance(x, str) for x in data.keys()) and all(isinstance(x, str) for x in data.values()):
+        if (isinstance(data, dict)
+            and all(isinstance(x, str) for x in data.keys())
+            and all(isinstance(x, str) for x in data.values())):
+            return True
+        elif (isinstance(data, list)
+            and all(isinstance(x, dict) for x in data)
+            and all(isinstance(x, str) for x in data.keys())
+            and all(isinstance(x, str) for x in data.values())):
             return True
         else:
             return False
@@ -107,5 +117,4 @@ print("Extracting 3 values...")
 for _ in range(3):
     number, result = np.output()
     print(f"Numeric value {number}: {result}")
-    print(np._record)
 
