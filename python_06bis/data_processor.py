@@ -17,8 +17,9 @@ class DataProcessor(abc.ABC):
 
     def output(self) -> tuple[int, str]:
         msg = (self._previous, self._record[self._previous])
-        if (self._previous < len(self._record)):
+        if (self._previous < len(self._record) - 1):
             self._previous += 1
+            self._record.pop(0)
         return msg
 
 
@@ -102,7 +103,9 @@ except ValueError as e:
     print(f" Got exception: {e}")
 print(" Processing data: [1, 2, 3, 4, 5]")
 print(f"{np.ingest([1, 2, 3, 4, 5])}")
-print(f"Numeric value {np.output()[0]}: {np.output()[1]}")
-print(f"Numeric value {np.output()[0]}: {np.output()[1]}")
-print(f"Numeric value {np.output()[0]}: {np.output()[1]}")
+print("Extracting 3 values...")
+for _ in range(3):
+    number, result = np.output()
+    print(f"Numeric value {number}: {result}")
+    print(np._record)
 
