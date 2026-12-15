@@ -2,71 +2,69 @@ import abc
 import typing
 
 class DataProcessor(abc.ABC):
-    record = []
+    def __init__(self) -> None:
+        self._record: list[str] = []
+        self._previous: int = 0
+    @abc.abstractmethod
     def validate(self, data: any) -> bool:
         pass
 
+    @abc.abstractmethod
     def ingest(self, data: any) -> None:
         pass
 
     def output(self) -> tuple[int, str]:
-        for element in self.ingest():
+        print(self._record[self._previous])
+        self._previous += 1
 
 
 
 class NumericProcessor(DataProcessor):
     def validate(self, data: any) -> bool:
-        if (isinstance(data, int)
+        if ((isinstance(data, int) and not True)
             or isinstance(data, float)):
             return True
         elif (isinstance(data, list)):
             for element in data:
                 if not (isinstance(element, int) or
                        isinstance(element, float)):
-                       break
+                       return False
             return True
         else:
             return False
 
-    def ingest(self, data: int | float | list[int | float]) -> list[str]:
-        rec = []
+    def ingest(self, data: int | float | list[int | float]) -> None:
         islist = isinstance(data, list)
-        try:
-            if (self.validate(data) != True):
-                raise ValueError("Improper Numeric Data")
+        if (self.validate(data) != True):
+            raise ValueError("Improper numeric data")
+        else:
+            if not islist:
+                self._record.append(str(data))
             else:
-                if not islist:
-                    numbers.append(str(data))
-                else:
-                    for element in data:
-                        numbers.append(str(element))
-                return numbers
-        except ValueError as e:
-            print(f"Got exception: {e}")
-
+                for element in data:
+                    self._record.append(str(element))
 
 class TextProcessor(DataProcessor):
     def validate(self, data: any) -> bool:
-            if (type(data) == str or type(data) == list[str]):
+            if (type(data) == str):
+                return True
+            elif (type(data) == list)
+                and (all(isinstance(x, str) for x in data)):
                 return True
             else:
                 return False
 
     def ingest(self, data: str | list[str]):
-        words = []
         islist = isinstance(data, list)
-        try:
-            if (self.validate(data) != True):
-                raise ValueError("Improper Numeric Data")
+        if (self.validate(data) != True):
+            raise ValueError("Improper text data")
+        else:
+            if not islist:
+                self._record.append(str(data))
             else:
-                if not islist:
-                    numbers.append(data)
-                else:
-                    for element in data:
-                        numbers.append(element)
-                return words
-        except ValueError as e:
-            print(f"Got exception: {e}")
+                for element in data:
+                    self._record.append(str(element))
+            return numbers
 
 
 class LogProcessor(DataProcessor):
@@ -77,7 +75,16 @@ class LogProcessor(DataProcessor):
                 return False
 
     def ingest(self, data: dict[str, str]):
-        pass
+        islist = isinstance(data, list)
+        if (self.validate(data) != True):
+            raise ValueError("Improper dict data")
+        else:
+            if not islist:
+                self._record.append(str(data))
+            else:
+                for element in data:
+                    self._record.append(str(element))
+            return numbers
 
 
 print("=== Code Nexus - Data Processor ===")
