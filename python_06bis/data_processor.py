@@ -1,62 +1,66 @@
 import abc
-import typing
+from typing import Any
+
 
 class DataProcessor(abc.ABC):
     def __init__(self) -> None:
         self._record: list[str] = []
         self._previous: int = 0
+
     @abc.abstractmethod
-    def validate(self, data: any) -> bool:
+    def validate(self, data: Any) -> bool:
         pass
 
     @abc.abstractmethod
-    def ingest(self, data: any) -> None:
+    def ingest(self, data: Any) -> None:
         pass
 
     def output(self) -> tuple[int, str]:
-        print(self._record[self._previous])
-        self._previous += 1
-
+        msg = (self._previous, self._record[self._previous])
+        if (self._previous < len(self._record)):
+            self._previous += 1
+        return msg
 
 
 class NumericProcessor(DataProcessor):
-    def validate(self, data: any) -> bool:
-        if ((isinstance(data, int) and not True)
-            or isinstance(data, float)):
+    def validate(self, data: Any) -> bool:
+        if ((isinstance(data, int) and not isinstance(data, bool)) or isinstance(data, float)):
             return True
         elif (isinstance(data, list)):
             for element in data:
-                if not (isinstance(element, int) or
-                       isinstance(element, float)):
-                       return False
+                if not (isinstance(element, int) or isinstance(element, float)):
+                    return False
             return True
         else:
             return False
 
     def ingest(self, data: int | float | list[int | float]) -> None:
         islist = isinstance(data, list)
-        if (self.validate(data) != True):
+        if self.validate(data) is not True:
             raise ValueError("Improper numeric data")
         else:
             if not islist:
                 self._record.append(str(data))
             else:
-                for element in data:
-                    self._record.append(str(element))
+                if islist:
+                    for element in data:
+                        self._record.append(str(element))
+                else:
+                    self._record.append(str(data))
+
 
 class TextProcessor(DataProcessor):
-    def validate(self, data: any) -> bool:
-            if (type(data) == str):
-                return True
-            elif (type(data) == list)
-                and (all(isinstance(x, str) for x in data)):
-                return True
-            else:
-                return False
+    def validate(self, data: Any) -> bool:
+        if (type(data) is str):
+            return True
+        elif (type(data) is list and all(isinstance(x, str) for x in data)):
+            return True
+        else:
+            return False
 
-    def ingest(self, data: str | list[str]):
+    def ingest(self, data: str | list[str]) -> None:
         islist = isinstance(data, list)
-        if (self.validate(data) != True):
+        if (self.validate(data) is not True):
             raise ValueError("Improper text data")
         else:
             if not islist:
@@ -64,19 +68,18 @@ class TextProcessor(DataProcessor):
             else:
                 for element in data:
                     self._record.append(str(element))
-            return numbers
 
 
 class LogProcessor(DataProcessor):
-    def validate(self, data: any) -> bool:
-            if (type(data) == dict[str, str]):
-                return True
-            else:
-                return False
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, dict) and all(isinstance(x, str) for x in data.keys()) and all(isinstance(x, str) for x in data.values()):
+            return True
+        else:
+            return False
 
-    def ingest(self, data: dict[str, str]):
+    def ingest(self, data: dict[str, str]) -> None:
         islist = isinstance(data, list)
-        if (self.validate(data) != True):
+        if (self.validate(data) is not True):
             raise ValueError("Improper dict data")
         else:
             if not islist:
@@ -84,7 +87,6 @@ class LogProcessor(DataProcessor):
             else:
                 for element in data:
                     self._record.append(str(element))
-            return numbers
 
 
 print("=== Code Nexus - Data Processor ===")
@@ -94,6 +96,13 @@ np = NumericProcessor()
 print(f" Trying to validate input '42': {np.validate(42)}")
 print(f" Trying to validate input 'Hello': {np.validate('Hello')}")
 print(" Test invalid ingestion of string 'foo' without prior validatation:")
-print(f" {np.ingest('foo')}")
+try:
+    print(f"{np.ingest('foo')}")
+except ValueError as e:
+    print(f" Got exception: {e}")
 print(" Processing data: [1, 2, 3, 4, 5]")
-print(f" {np.ingest([1, 2, 3, 4, 5])}")
+print(f"{np.ingest([1, 2, 3, 4, 5])}")
+print(f"Numeric value {np.output()[0]}: {np.output()[1]}")
+print(f"Numeric value {np.output()[0]}: {np.output()[1]}")
+print(f"Numeric value {np.output()[0]}: {np.output()[1]}")
+
