@@ -24,7 +24,7 @@ def pkg_check() -> None:
         print("pip resolves it at install time.")
         print("  pyproject.toml declares the same constraints, ", end='')
         print("and Poetry pins the resolved ", end='')
-        print("  versions in poetry.lock so every install is identical.\n")
+        print("versions in poetry.lock so every install is identical.\n")
         print("All reagents present and accounted for.")
     else:
         print("\nTo install required dependencies, ", end='')
