@@ -5,11 +5,12 @@ def secure_archive(fn: str, rw: str = "r",
             with open(fn, "w") as f:
                 f.write(content)
                 line_out = "Content successfully written to file"
-                return (True, line_out)
+            print(f"TEST: {f.closed}")
+            return (True, line_out)
         elif (rw == "r"):
             with open(fn, "r") as f:
                 line_out = f.read()
-                return (True, line_out)
+            return (True, line_out)
         return (False, f"Invalid mode '{rw}'")
     except (OSError) as e:
         return (False, str(e))
