@@ -5,7 +5,6 @@ from typing import Any
 class DataProcessor(abc.ABC):
     def __init__(self) -> None:
         self._record: list[str] = []
-        self._previous: int = 0
         self._number: int = 0
 
     @abc.abstractmethod
@@ -20,10 +19,10 @@ class DataProcessor(abc.ABC):
         if len(self._record) == 0:
             raise ValueError("Error: record is empty.")
         msg = (self._number, self._record[self._number])
-        if (self._number < len(self._record)):
-            self._number += 1
-            self._record.pop(0)
-        return msg
+        self._record.pop(0)
+        rank : int = self._number
+        self._number += 1
+        return (rank, item)
 
 
 class NumericProcessor(DataProcessor):
@@ -32,7 +31,10 @@ class NumericProcessor(DataProcessor):
             return True
         elif (isinstance(data, list)):
             for element in data:
-                if not (isinstance(element, int) or isinstance(element, float)):
+                if (
+                    (not isinstance(element, int) or isinstance(element, float)) 
+                    or (isinstance(element, bool))
+                ):
                     return False
             return True
         else:
@@ -42,15 +44,11 @@ class NumericProcessor(DataProcessor):
         islist = isinstance(data, list)
         if not self.validate(data):
             raise ValueError("Improper numeric data")
+        if not islist:
+            self._record.append(str(data))
         else:
-            if not islist:
-                self._record.append(str(data))
-            else:
-                if islist:
-                    for element in data:
-                        self._record.append(str(element))
-                else:
-                    self._record.append(str(data))
+            for element in data:
+                self._record.append(str(element))
 
 
 class TextProcessor(DataProcessor):
@@ -66,35 +64,39 @@ class TextProcessor(DataProcessor):
         islist = isinstance(data, list)
         if (self.validate(data) is not True):
             raise ValueError("Improper text data")
+        if not islist:
+            self._record.append(str(data))
         else:
-            if not islist:
-                self._record.append(str(data))
-            else:
-                for element in data:
-                    self._record.append(str(element))
+            for element in data:
+                self._record.append(str(element))
 
 
 class LogProcessor(DataProcessor):
-    def validate(self, data: Any) -> bool:
+    def islog(self, data: Any) -> bool:
         if (isinstance(data, dict)
-            and all(isinstance(x, str) for x in data.keys())
-            and all(isinstance(x, str) for x in data.values())):
+            and all(isinstance(a, str) for a in data.keys())
+            and all(isinstance(b, str) for b in data.values())):
             return True
-        elif isinstance(data, list) and all(isinstance(x, dict) for x in data):
-            for log in data:
-                if (all(isinstance(content, str) for content in log.keys()) 
-                and all(isinstance(content, str) for content in log.values())):
-                    return True
-            return False
-        else:
-            return False
 
-    def ingest(self, data: dict[str, str]) -> None:
+    def validate(self, data: Any) -> bool:
+        if isinstance(data, list):
+            return all(self.islog(element) for element in data)
+        else:
+            return self.islog(data)
+
+    def ingest(self, data: dict[str, str] | list[dict[str,str]]) -> None:
         islist = isinstance(data, list)
         if not self.validate(data):
             raise ValueError("Improper dict data")
+        if isinstance(data, list) is True:
+            entries = data
         else:
-            return self._record.append(data["log_level"], data["log_message"])
+            entries = [data]
+        for element in entries:
+            try:
+                
+            except KeyError as e:
+                print(f"Got error: {e}")
 
 
 print("=== Code Nexus - Data Processor ===")
