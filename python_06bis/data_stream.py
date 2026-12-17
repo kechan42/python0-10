@@ -136,7 +136,7 @@ class DataStream():
                     break
             if not handled:
                 print(f"DataStream error - Can't process element"
-                      f"in stream: {element}")
+                      f" in stream: {element}")
 
     def print_processors_stats(self) -> None:
         print("== DataStream statistics ==")
@@ -145,8 +145,8 @@ class DataStream():
         else:
             for proc in self.processors:
                 print(f"{proc.get_name()}: total {proc.get_total()}"
-                      f"items processed, remaining"
-                      f"{proc.remaining()} on processor")
+                      f" items processed, remaining"
+                      f" {proc.remaining()} on processor")
 
 
 batch = [
