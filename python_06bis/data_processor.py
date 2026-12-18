@@ -76,7 +76,7 @@ class LogProcessor(DataProcessor):
             return False
 
     def validate(self, data: Any) -> bool:
-        if isinstance(data, list):
+        if isinstance(data, list) and len(data) > 0:
             return all(self.islog(element) for element in data)
         else:
             return self.islog(data)
@@ -90,45 +90,50 @@ class LogProcessor(DataProcessor):
             self._record.append(msg)
 
 
-print("=== Code Nexus - Data Processor ===")
+def main() -> None:
+    print("=== Code Nexus - Data Processor ===")
 
-print("Testing Numeric Processor...")
-np = NumericProcessor()
-print(f" Trying to validate input '42': {np.validate(42)}")
-print(f" Trying to validate input 'Hello': {np.validate('Hello')}")
-print(" Test invalid ingestion of string 'foo' without prior validation:")
-try:
-    np.ingest('foo')
-except ValueError as e:
-    print(f" Got exception: {e}")
-print(" Processing data: [1, 2, 3, 4, 5]")
-np.ingest([1, 2, 3, 4, 5])
-print(" Extracting 3 values...")
-for _ in range(3):
-    number, result = np.output()
-    print(f" Numeric value {number}: {result}")
-print()
+    print("Testing Numeric Processor...")
+    np = NumericProcessor()
+    print(f" Trying to validate input '42': {np.validate(42)}")
+    print(f" Trying to validate input 'Hello': {np.validate('Hello')}")
+    print(" Test invalid ingestion of string 'foo' without prior validation:")
+    try:
+        np.ingest('foo')
+    except ValueError as e:
+        print(f" Got exception: {e}")
+    print(" Processing data: [1, 2, 3, 4, 5]")
+    np.ingest([1, 2, 3, 4, 5])
+    print(" Extracting 3 values...")
+    for _ in range(3):
+        number, result = np.output()
+        print(f" Numeric value {number}: {result}")
+    print()
 
-print("Testing Text Processor...")
-tp = TextProcessor()
-print(f" Trying to validate input '42': {tp.validate(42)}")
-print(" Processing data: ['Hello', 'Nexus', 'World']")
-tp.ingest(['Hello', 'Nexus', 'World'])
-print(" Extracting 1 value...")
-number, result = tp.output()
-print(f" Text value {number}: {result}")
-print()
+    print("Testing Text Processor...")
+    tp = TextProcessor()
+    print(f" Trying to validate input '42': {tp.validate(42)}")
+    print(" Processing data: ['Hello', 'Nexus', 'World']")
+    tp.ingest(['Hello', 'Nexus', 'World'])
+    print(" Extracting 1 value...")
+    number, result = tp.output()
+    print(f" Text value {number}: {result}")
+    print()
 
-print("Testing Log Processor...")
-lp = LogProcessor()
-print(f" Trying to validate input 'Hello': {lp.validate('Hello')}")
-print(" Processing data:  [{'log_level': 'NOTICE', 'log_message': ", end='')
-print("'Connection to server'}, {'log_level': 'ERROR', ", end='')
-print("'log_message': 'Unauthorized access!!'}]")
-lp.ingest([{'log_level': 'NOTICE', 'log_message': 'Connection to server'},
-           {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}])
-print(" Extracting 2 values...")
-for _ in range(2):
-    number, result = lp.output()
-    print(f" Log entry {number}: {result}")
-print()
+    print("Testing Log Processor...")
+    lp = LogProcessor()
+    print(f" Trying to validate input 'Hello': {lp.validate('Hello')}")
+    print(" Processing data: [{'log_level': 'NOTICE', 'log_message': ", end='')
+    print("'Connection to server'}, {'log_level': 'ERROR', ", end='')
+    print("'log_message': 'Unauthorized access!!'}]")
+    lp.ingest([{'log_level': 'NOTICE', 'log_message': 'Connection to server'},
+               {'log_level': 'ERROR', 'log_message': 'Unauthorized access!!'}])
+    print(" Extracting 2 values...")
+    for _ in range(2):
+        number, result = lp.output()
+        print(f" Log entry {number}: {result}")
+    print()
+
+
+if __name__ == "__main__":
+    main()

@@ -115,24 +115,24 @@ def main() -> None:
 
     print("\n=========================================")
     print("Expected validation error:")
-    daniel = CrewMember(member_id="AM-01",
-                        name="Sarah Connor",
+    daniel = CrewMember(member_id="AM-04",
+                        name="Daniel Hughes",
                         rank=Rank.lieutenant,
                         age=24,
                         specialization="Mission Command",
                         years_experience=7)
 
     emily = CrewMember(
-                        member_id="AM-02",
-                        name="John Smith",
+                        member_id="AM-05",
+                        name="Emily Sanders",
                         rank=Rank.officer,
                         age=29,
                         specialization="Navigation",
                         years_experience=5)
 
     falco = CrewMember(
-                        member_id="AM-03",
-                        name="Alice Johnson",
+                        member_id="AM-06",
+                        name="Falco Fox",
                         rank=Rank.cadet,
                         age=22,
                         specialization="Engineering",

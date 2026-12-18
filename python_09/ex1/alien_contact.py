@@ -50,10 +50,10 @@ def main() -> None:
                                 signal_strength=8.5,
                                 duration_minutes=45,
                                 witness_count=5,
-                                message_received=('Greetings from'
+                                message_received=('Greetings from '
                                                   'Zeta Reticuli'))
         print(f"ID: {contact1.contact_id}")
-        print(f"Type: {contact1.contact_type}")
+        print(f"Type: {contact1.contact_type.value}")
         print(f"Location: {contact1.location}")
         print(f"Signal: {contact1.signal_strength}/10")
         print(f"Duration: {contact1.duration_minutes} minutes")
@@ -72,7 +72,7 @@ def main() -> None:
                     witness_count=1,
                     message_received='Greetings from Zeta Reticuli')
     except ValidationError as e:
-        print(e.errors()[0]["msg"])
+        print(e.errors()[0]["msg"].removeprefix("Value error, "))
 
 
 if __name__ == "__main__":
