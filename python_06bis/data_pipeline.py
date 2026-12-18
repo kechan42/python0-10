@@ -118,9 +118,11 @@ class LogProcessor(DataProcessor):
             self._record.append(msg)
             self._total += 1
 
+
 class ExportPlugin(Protocol):
     def process_output(self, data: list[tuple[int, str]]) -> None:
         pass
+
 
 class DataStream():
     def __init__(self) -> None:
@@ -151,8 +153,15 @@ class DataStream():
                       f" items processed, remaining"
                       f" {proc.remaining()} on processor")
 
-    def output_pipeline(self, nb: int, plugins: ExportPlugin) -> None:
-        ...
+    def output_pipeline(self, nb: int, plugin: ExportPlugin) -> None:
+        for proc in self.processors:
+            if proc.remaining() == 0:
+                continue
+            else:
+                output: list[tuple[int, str]] = []
+                for _ in range(min(nb, proc.remaining())):
+                    output.append(proc.output())
+                plugin.process_output(output)
 
 
 class JSONOutput():
@@ -164,4 +173,63 @@ class JSONOutput():
         combined_output = ", ".join(output)
         print("{" + combined_output + "}")
 
-JSONOutput().process_output([(3, "42"), (4, "21")])
+
+class CSVOutput():
+    def process_output(self, data: list[tuple[int, str]]) -> None:
+        output: list[str] = []
+        print("CSV Output:")
+        for rank, value in data:
+            output.append(value)
+        combined_output = ",".join(output)
+        print(combined_output)
+
+
+batch = [
+    'Hello world',
+    [3.14, -1, 2.71],
+    [{'log_level': 'WARNING', 'log_message': 'Telnet access! Use ssh instead'},
+     {'log_level': 'INFO', 'log_message': 'User wil is connected'}],
+    42,
+    ['Hi', 'five'],
+]
+
+batch2 = [
+    21, ['I love AI', 'LLMs are wonderful', 'Stay healthy'],
+    [{'log_level': 'ERROR', 'log_message': '500 server crash'},
+     {'log_level': 'NOTICE', 'log_message': 'Certificate expires in 10 days'}],
+    [32, 42, 64, 84, 128, 168], 'World hello'
+]
+
+
+print("=== Code Nexus - Data Pipeline ===\n")
+print("Initialize Data Stream...\n")
+ds = DataStream()
+np = NumericProcessor()
+tp = TextProcessor()
+lp = LogProcessor()
+csv = CSVOutput()
+json = JSONOutput()
+ds.print_processors_stats()
+print()
+print("Registering Processors\n")
+ds.register_processor(np)
+ds.register_processor(tp)
+ds.register_processor(lp)
+print(f"Send first batch of data on stream: {batch}")
+ds.process_stream(batch)
+print()
+ds.print_processors_stats()
+print()
+print("Send 3 processed data from each processor to a CSV plugin:")
+ds.output_pipeline(3, csv)
+print()
+ds.print_processors_stats()
+print()
+print(f"Send another batch of data: {batch2}")
+ds.process_stream(batch2)
+ds.print_processors_stats()
+print()
+print("Send 5 processed data from each processor to a JSON plugin:")
+ds.output_pipeline(5, json)
+print()
+ds.print_processors_stats()
