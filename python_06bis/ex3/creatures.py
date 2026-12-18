@@ -1,5 +1,6 @@
 import abc
 
+
 class Creature(abc.ABC):
     def __init__(self, name: str, elemental: str) -> None:
         self._name: str = name
@@ -12,6 +13,10 @@ class Creature(abc.ABC):
     def describe(self) -> str:
         return (f"{self._name} is a {self._elemental} type Creature")
 
+    def get_name(self) -> str:
+        return self._name
+
+
 class TransformCapability(abc.ABC):
     @abc.abstractmethod
     def transform(self) -> str:
@@ -21,12 +26,13 @@ class TransformCapability(abc.ABC):
     def revert(self) -> str:
         pass
 
+
 class Flameling(Creature):
     def __init__(self) -> None:
         super().__init__("Flameling", "Fire")
 
     def attack(self) -> str:
-        return(f"{self._name} uses Ember!")
+        return (f"{self._name} uses Ember!")
 
 
 class Pyrodon(Creature):
@@ -34,7 +40,7 @@ class Pyrodon(Creature):
         super().__init__("Pyrodon", "Fire/Flying")
 
     def attack(self) -> str:
-        return(f"{self._name} uses Flamethrower!")
+        return (f"{self._name} uses Flamethrower!")
 
 
 class Shiftling(Creature, TransformCapability):
@@ -44,9 +50,9 @@ class Shiftling(Creature, TransformCapability):
 
     def attack(self) -> str:
         if self._transformed:
-            return(f"{self._name} performs a boosted strike!")
+            return (f"{self._name} performs a boosted strike!")
         else:
-            return(f"{self._name} attacks normally.")
+            return (f"{self._name} attacks normally.")
 
     def transform(self) -> str:
         self._transformed = True
@@ -60,13 +66,13 @@ class Shiftling(Creature, TransformCapability):
 class Morphagon(Creature, TransformCapability):
     def __init__(self) -> None:
         super().__init__("Morphagon", "Normal/Dragon")
-        self._transformed:bool = False
+        self._transformed: bool = False
 
     def attack(self) -> str:
         if self._transformed:
-            return(f"{self._name} unleashes a devastating morph strike!")
+            return (f"{self._name} unleashes a devastating morph strike!")
         else:
-            return(f"{self._name} attacks normally.")
+            return (f"{self._name} attacks normally.")
 
     def transform(self) -> str:
         self._transformed = True
@@ -75,6 +81,7 @@ class Morphagon(Creature, TransformCapability):
     def revert(self) -> str:
         self._transformed = False
         return f"{self._name} stabilizes its form."
+
 
 class CreatureFactory(abc.ABC):
     @abc.abstractmethod
@@ -85,12 +92,14 @@ class CreatureFactory(abc.ABC):
     def create_evolved(self) -> Creature:
         pass
 
+
 class FlameFactory(CreatureFactory):
     def create_base(self) -> Creature:
         return Flameling()
 
     def create_evolved(self) -> Creature:
         return Pyrodon()
+
 
 class TransformCreatureFactory(CreatureFactory):
     def create_base(self) -> Creature:
